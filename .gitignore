@@ -1,6 +1,7 @@
 frontend/node_modules
 .env
 proto-env/
+venv/
 
 # Python
 __pycache__/

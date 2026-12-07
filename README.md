@@ -5,33 +5,28 @@ AI-powered job interview simulation. Get highly personalized feedback about conv
 The easiest way to start all services is using the provided script:
 
 ```bash
-# Define a venv for Python requirements
-python3 -m venv proto-env
+# Make the scripts executable (only needed once)
+chmod +x install.sh start.sh
 
-# Make the scripts executable (only needed once, unless modified)
-chmod +x install_dependencies.sh
-chmod +x quick_start.sh
-
-# Start all services
-./install_dependencies.sh  # only needed once, unless modified
-./quick_start.sh  # can run this any time, assuming correct dependencies are installed
+./install.sh  # creates ./venv and installs all dependencies; rerun when dependencies change
+./start.sh    # starts every service in this terminal; Ctrl+C stops them all
 ```
 
 This will:
 - Install all frontend dependencies
-- Install all backend dependencies in the proto-env virtual environment
-- Start all services in separate terminal windows
+- Create a `venv` virtual environment (if missing) and install all backend dependencies into it
+- Start all services in the current terminal, with each line of output prefixed by its service name
 - Frontend will be available at http://localhost:5173
 - API docs will be available at their respective ports (see below)
 
 ## 🛑 Stopping Services
-To stop all running services, you can use the following command:
+Press Ctrl+C in the terminal running `./start.sh` to stop every service.
+
+If something is left running (for example, after closing the terminal), run:
 
 ```bash
 pkill -f "uvicorn|npm run dev"
 ```
-
-This will terminate all running uvicorn (backend) and npm (frontend) processes. If you need to stop services individually, you can use Ctrl+C in their respective terminal windows.
 
 ## 🔧 Manual Setup (Alternative)
 If you prefer to start services individually or need to run them separately:

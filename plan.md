@@ -26,7 +26,7 @@ The system is built as microservices. A React + Vite frontend talks over HTTP to
 | DB Service | 8003 | `src.main:app` | SQLAlchemy persistence (SQLite default) |
 | Interaction Service | 8004 | `src.main:app` | AI interviewer: STT/TTS, conversation, sentiment (skeleton) |
 
-Ports come from `quick_start.sh`, which is the source of truth.
+Ports come from `start.sh`, which is the source of truth.
 
 ### Data flow (target)
 1. The user configures interview phases and starts an interview.
@@ -39,7 +39,7 @@ Ports come from `quick_start.sh`, which is the source of truth.
 
 ### Foundation
 - [x] Monorepo scaffold (frontend, services, infrastructure, docs, shared, tests)
-- [x] `install_dependencies.sh` and `quick_start.sh` (macOS Terminal launcher)
+- [x] `install.sh` and `start.sh` (all services in one terminal, Ctrl+C stops all)
 - [x] FastAPI skeleton with `/health` for every service
 
 ### Auth & users

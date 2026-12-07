@@ -21,10 +21,8 @@ tests/                     End-to-end tests (empty, planned)
 
 ## Running
 ```bash
-python3 -m venv proto-env          # once
-./install_dependencies.sh          # once / when deps change
-./quick_start.sh                   # opens one macOS Terminal window per service
-pkill -f "uvicorn|npm run dev"     # stop everything
+./install.sh     # creates ./venv if missing, installs frontend + backend deps
+./start.sh       # runs every service in this terminal, output prefixed [service]; Ctrl+C stops all
 ```
 Run a single service by hand from its directory:
 ```bash
@@ -39,10 +37,12 @@ Frontend: `cd frontend && npm run dev` (http://localhost:5173). Lint: `npm run l
 - Frontend components live under `src/components/{auth,interview/setup,interview/running}`. Write new components in TypeScript.
 
 ## Gotchas
-- The ports and module paths in `README.md` and the service READMEs can be stale. `quick_start.sh` is the source of truth.
+- The ports and module paths in `README.md` and the service READMEs can be stale. `start.sh` is the source of truth.
 - The service READMEs describe the *target* API, and many of those endpoints don't exist yet. Check the code or the service's `plan.md`.
 - `services/user_service/src/user_service.py` is a legacy in-memory version. The live app is `src/main.py`.
 - Pydantic versions differ: v1 in user_service and db_service, v2 in structure_service.
+- All services share one `venv`, but their requirements pin conflicting FastAPI/Pydantic versions. The last service installed (user_service) wins, so every service runs on Pydantic v1.
+- `start.sh` doesn't use `osascript`. The old Terminal-window approach failed with error -1743 (no macOS Automation permission).
 - Structure service state is in-memory, so restarting it drops active interviews.
 
 ## Workflow
